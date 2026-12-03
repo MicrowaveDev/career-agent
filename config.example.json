@@ -1,0 +1,29 @@
+{
+  "candidate": {
+    "name": "Your Name",
+    "location": "Your city",
+    "years_experience": 10,
+    "work_authorization": "",
+    "target_role": "Senior Software Engineer",
+    "preferences": "Describe remote/hybrid locations and other constraints",
+    "summary": "Describe verified skills and experience"
+  },
+  "resumes": {
+    "bn": {
+      "pdf": "resumes/bn.pdf",
+      "source": "resumes/bn.md"
+    },
+    "fr": {
+      "pdf": "resumes/fr.pdf",
+      "source": "resumes/fr.md"
+    },
+    "pr": {
+      "pdf": "resumes/pr.pdf",
+      "source": "resumes/pr.md"
+    },
+    "ai": {
+      "pdf": "resumes/ai.pdf",
+      "source": "resumes/ai.md"
+    }
+  }
+}

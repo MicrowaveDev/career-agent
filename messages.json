@@ -1,0 +1,68 @@
+{
+  "hr": {
+    "bn": {
+      "subject": "Senior TypeScript / Node.js engineer - your next role",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer with {years_experience}+ years of experience, based in {location}{work_authorization_phrase}. My focus is TypeScript/Node.js backends, PostgreSQL and API integrations. I've built production services, transaction workflows and recovery mechanisms for unreliable external connections.\n\nDo you work on senior backend or full-stack searches{company_phrase} where this background could fit? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior software engineer in {location} with {years_experience}+ years of experience in TypeScript/Node.js, PostgreSQL and APIs. Open to remote roles or hybrid in {location}. Do you recruit for related roles{company_phrase}? Let's connect."
+    },
+    "fr": {
+      "subject": "Senior full-stack engineer - Vue / React / Node.js",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer with {years_experience}+ years of experience, based in {location}{work_authorization_phrase}. I build web products with TypeScript and Node.js; my main frontend stack is Vue/Nuxt, with React experience as well. I've owned application architecture, delivered features through production and mentored a frontend developer.\n\nDo you handle senior full-stack or frontend searches{company_phrase} that could suit this background? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior software engineer in {location} with {years_experience}+ years of experience in Vue/Nuxt, React and Node.js. Open to remote roles or hybrid in {location}. Do you recruit for related roles{company_phrase}? Let's connect."
+    },
+    "pr": {
+      "subject": "Senior engineer - application architecture / AI",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer with {years_experience}+ years of experience, based in {location}{work_authorization_phrase}. Alongside TypeScript/Node.js product development, I've built a production RAG support backend and coding-agent workflows connecting requirements, implementation and automated verification.\n\nDo you handle roles{company_phrase} combining hands-on engineering with application architecture or AI integration? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior software engineer in {location} with {years_experience}+ years of experience in application architecture, Node.js and AI integration. Open to remote roles or hybrid in {location}. Do you recruit for related roles{company_phrase}? Let's connect."
+    },
+    "ai": {
+      "subject": "Senior engineer - AI applications and developer tools",
+      "body": "{greeting}\n\nI'm a senior software engineer with {years_experience}+ years of experience, based in {location}{work_authorization_phrase}. I build AI applications and developer tools with TypeScript/Node.js and PostgreSQL: production RAG support, retrieval and QA diagnostics, and coding-agent workflows tied to requirements and automated tests.\n\nDo you handle AI application, LLM integration or developer-tools roles{company_phrase} where this background could fit? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior software engineer in {location} with {years_experience}+ years of experience in RAG, LLM integrations and developer tools. Open to remote roles or hybrid in {location}. Do you recruit for related roles{company_phrase}? Let's connect."
+    }
+  },
+  "developer": {
+    "bn": {
+      "subject": "Node.js / backend engineering - team opportunities",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer based in {location}, exploring my next role. My backend work centres on TypeScript/Node.js, PostgreSQL and integrations. Recent projects include transaction-safe cache updates, event processing and recovery for WebSocket/RPC connections.\n\nDo you know of a team{company_phrase} that could use this experience, or someone worth speaking with? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} working with TypeScript/Node.js, PostgreSQL and APIs. Open to remote roles or hybrid in {location}. Could you suggest a relevant team or contact{company_phrase}? Let's connect."
+    },
+    "fr": {
+      "subject": "Full-stack engineering - Vue / React / Node.js",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer based in {location}, exploring my next role. I work across TypeScript/Node.js services and web interfaces, primarily Vue/Nuxt with additional React experience. I've built shared application cores and internal tools, owned features through production and mentored a frontend developer.\n\nIs there a relevant full-stack or frontend team{company_phrase}, or someone you'd suggest contacting? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} working with Vue/Nuxt, React and Node.js. Open to remote roles or hybrid in {location}. Could you suggest a relevant team or contact{company_phrase}? Let's connect."
+    },
+    "pr": {
+      "subject": "Application architecture / AI engineering - team opportunities",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer based in {location}, exploring teams working on application architecture and practical AI integration. My recent work includes a Node.js/PostgreSQL RAG support backend, retrieval diagnostics and coding-agent workflows tied to requirements and automated tests.\n\nIs there a team{company_phrase} where this combination of product development and engineering tooling could fit? I'd appreciate a pointer. I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} working with application architecture, Node.js and AI integration. Open to remote roles or hybrid in {location}. Could you suggest a relevant team or contact{company_phrase}? Let's connect."
+    },
+    "ai": {
+      "subject": "AI applications / developer tools - team opportunities",
+      "body": "{greeting}\n\nI'm a senior software engineer based in {location}, exploring my next role. My recent work includes a Node.js/PostgreSQL RAG support backend, MCP diagnostics for retrieval and provider failures, and coding-agent tools for requirements-based verification and agent-log exploration.\n\nIs there a team{company_phrase} working on AI applications or developer tooling where this experience could fit, or someone you'd suggest contacting? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} working with RAG, LLM integrations and developer tools. Open to remote roles or hybrid in {location}. Could you suggest a relevant team or contact{company_phrase}? Let's connect."
+    }
+  },
+  "founder": {
+    "bn": {
+      "subject": "Senior Node.js engineer - backend product delivery",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer with {years_experience}+ years of experience, based in {location}. I've delivered production products in small teams, owning architecture, implementation and testing. My backend focus is TypeScript/Node.js, PostgreSQL, API integrations and reliable transaction workflows.\n\nWould someone who can own backend-heavy product delivery be useful{company_phrase}? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} focused on TypeScript/Node.js, PostgreSQL and APIs and hands-on product delivery. Open to remote roles or hybrid in {location}. Could this help your team{company_phrase}? Let's connect."
+    },
+    "fr": {
+      "subject": "Senior full-stack engineer - product delivery",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer with {years_experience}+ years of experience, based in {location}. I build complete product features across TypeScript/Node.js services and web interfaces, primarily Vue/Nuxt with additional React experience. In a small product team, I've owned application architecture, brought the frontend from MVP to production readiness and mentored a frontend developer.\n\nWould this kind of hands-on ownership be useful{company_phrase}? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} focused on Vue/Nuxt, React and Node.js and hands-on product delivery. Open to remote roles or hybrid in {location}. Could this help your team{company_phrase}? Let's connect."
+    },
+    "pr": {
+      "subject": "Senior engineer - product architecture and practical AI",
+      "body": "{greeting}\n\nI'm a senior full-stack engineer with {years_experience}+ years of experience, based in {location}. I've owned architecture and delivery in small product teams, built a production RAG support backend and introduced coding-agent workflows across planning, implementation and verification. My focus is shipping useful applications with clear requirements and automated checks.\n\nCould that combination help with your engineering priorities{company_phrase}? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} focused on application architecture, Node.js and AI integration and hands-on product delivery. Open to remote roles or hybrid in {location}. Could this help your team{company_phrase}? Let's connect."
+    },
+    "ai": {
+      "subject": "Senior engineer - reliable AI features and developer tools",
+      "body": "{greeting}\n\nI'm a senior software engineer with {years_experience}+ years of experience, based in {location}. I've built production RAG support with Node.js/PostgreSQL, output validation and deterministic fallbacks, plus diagnostics for retrieval quality and provider failures. I also build coding-agent workflows that connect requirements, implementation and automated verification.\n\nWould hands-on ownership of AI features or engineering tools be useful{company_phrase}? I'm open to remote roles and hybrid opportunities in {location}. I've attached my CV.\n\nBest,\n{candidate_name}",
+      "short_body": "{greeting} I'm a senior engineer in {location} focused on RAG, LLM integrations and developer tools and hands-on product delivery. Open to remote roles or hybrid in {location}. Could this help your team{company_phrase}? Let's connect."
+    }
+  }
+}

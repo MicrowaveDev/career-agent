@@ -1,0 +1,30 @@
+# Local state and personal source files must never be published.
+/contacts.json
+/config.json
+/inbox/*
+!/inbox/README.md
+/resumes/*
+!/resumes/README.md
+/reports/
+/review-packages/
+/priority-packages/
+*.html
+*.htm
+*.mhtml
+*.mht
+*.pdf
+*.stdout
+*.stderr
+*.jsonl
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+
+# Generated JSON anywhere is private unless it is a shipped template.
+*.json
+!/messages.json
+!/config.example.json
+.contacts-*
