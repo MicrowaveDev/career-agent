@@ -28,3 +28,6 @@ __pycache__/
 !/messages.json
 !/config.example.json
 .contacts-*
+
+# Optional development tooling cache.
+.ruff_cache/

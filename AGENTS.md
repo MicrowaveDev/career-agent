@@ -45,3 +45,8 @@ A requested rewrite of an old message_request draft uses `message URL --rewrite`
 JSON envelope: ok/code/message/data/next_action; stdout for success, stderr for failure. Help, --text and review-batch --format agent are text exceptions. Pass argv arrays and process stdin, never shell commands assembled from profile text. Full flags are required. JSON inputs accept FILE or -, with at most one stdin consumer. Positional URL/file aliases are supported when unambiguous. --registry is accepted before/after commands; conflicts are rejected. priority/review-batch action modes stay explicit.
 
 After an error read the original code and next_action. Never parse empty stdout or automatically retry a mutation. Benchmark only when requested: init, run each operation, finish after reviewer completion. It measures local HTML extraction/review, not fresh browsing. Preserve code/evidence and report freshness/quality along with time.
+
+
+## Test maintenance
+
+Tests live under tests/unit and tests/integration; run `python -m unittest discover -s tests -t .`. Tests bootstrap an isolated configuration before production imports. Shared fixtures/factories live in tests/helpers.py and tests/fixtures/html.py; don't reuse another TestCase's setUp. Prefer in-process business checks, preserving real subprocess tests for CLI startup/streams/stdin/exit codes and benchmark execution. New tests must never read config.json/contacts.json or inbox from the user's workspace. Keep child-process timeouts and do not stage generated fixtures. Optional style checks: `ruff check tests` and `ruff format --check tests`.

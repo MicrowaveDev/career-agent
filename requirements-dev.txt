@@ -1,0 +1,2 @@
+# Optional tooling only; application and tests use the Python standard library.
+ruff==0.17.6

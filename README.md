@@ -93,7 +93,13 @@ The harness logs time, operations, phase marks, independent review completion, l
 ## Tests
 
 ```sh
-python3 -m unittest discover
+python -m unittest discover -s tests -t .
+python -m unittest discover -s tests/unit -t .
+python -m unittest discover -s tests/integration -t .
 ```
 
-Tests use synthetic data and temporary registries/CVs. No personal registry, HTML, resumes, configuration or generated reports are tracked. `.gitignore` protects the normal local locations; inspect `git diff --cached` before publishing changes.
+The stdlib unittest suite is organized into `tests/unit`, `tests/integration`, shared helpers and synthetic HTML fixtures. Configuration is isolated before importing the application; test subprocesses inherit temporary settings. Most workflows run in-process, with real subprocess checks retained for CLI/benchmark boundaries. See [tests/README.md](tests/README.md).
+
+GitHub Actions runs tests on Python 3.9, 3.12 and 3.13. Optional Ruff checks are declared in requirements-dev.txt and pyproject.toml; neither the application nor the tests require third-party packages to run.
+
+No personal registry, HTML, resumes, configuration or generated reports are tracked. `.gitignore` protects the normal local locations; inspect `git diff --cached` before publishing changes.
