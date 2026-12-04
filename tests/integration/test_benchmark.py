@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import benchmark
+from career_agent import benchmark
 
 
 class BenchmarkHarness(unittest.TestCase):
@@ -28,6 +28,12 @@ class BenchmarkHarness(unittest.TestCase):
         }
         self.registry.write_text(json.dumps([self.old]))
         benchmark.initialize(self.report, self.registry)
+
+    def test_source_manifest_includes_package_implementation(self):
+        meta = json.loads((self.report / "benchmark-meta.json").read_text())
+        self.assertIn("contacts.py", meta["files"])
+        self.assertIn("career_agent/contacts.py", meta["files"])
+        self.assertIn("career_agent/settings.py", meta["files"])
 
     def test_error_contract_keeps_stderr_and_original_next_action(self):
         error = {

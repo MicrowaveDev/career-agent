@@ -6,8 +6,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-import contacts
-import priorities
+from career_agent import contacts, priorities
 
 
 class Priorities(unittest.TestCase):

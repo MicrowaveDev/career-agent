@@ -47,6 +47,10 @@ JSON envelope: ok/code/message/data/next_action; stdout for success, stderr for 
 After an error read the original code and next_action. Never parse empty stdout or automatically retry a mutation. Benchmark only when requested: init, run each operation, finish after reviewer completion. It measures local HTML extraction/review, not fresh browsing. Preserve code/evidence and report freshness/quality along with time.
 
 
+## Code layout
+
+Application implementation belongs in the career_agent Python package, using relative imports. Root contacts.py and benchmark.py are thin CLI entry points; keep their command paths stable for generated handoff argv. Config, registry, messages, inbox and resumes remain at the repository root. Benchmark source hashes must include package modules as well as root entry points. Tests import application modules from career_agent.
+
 ## Test maintenance
 
 Tests live under tests/unit and tests/integration; run `python -m unittest discover -s tests -t .`. Tests bootstrap an isolated configuration before production imports. Shared fixtures/factories live in tests/helpers.py and tests/fixtures/html.py; don't reuse another TestCase's setUp. Prefer in-process business checks, preserving real subprocess tests for CLI startup/streams/stdin/exit codes and benchmark execution. New tests must never read config.json/contacts.json or inbox from the user's workspace. Keep child-process timeouts and do not stage generated fixtures. Optional style checks: `ruff check tests` and `ruff format --check tests`.

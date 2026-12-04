@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import contacts
+from career_agent import contacts
 
 
 class UserSkip(unittest.TestCase):

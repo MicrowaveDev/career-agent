@@ -26,8 +26,8 @@ def deny_user_config(event, args):
         raise AssertionError('Test runner read user configuration')
 sys.addaudithook(deny_user_config)
 import tests
-import contacts
-import settings
+from career_agent import contacts
+from career_agent import settings
 assert settings.CONFIG_PATH != forbidden
 assert settings.CANDIDATE['name'] == 'Candidate'
 assert settings.CONFIG_PATH.is_file()

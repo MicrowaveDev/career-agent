@@ -65,3 +65,46 @@ class TestCliProcess(RegistryTestCase):
         self.assertIsNone(rewrite.envelope)
         self.assertEqual(rewrite.stderr, "")
         self.assertEqual(self.registry.read_bytes(), original)
+
+    def test_root_entry_point_and_generated_handoff_from_another_directory(self):
+        import json
+        import subprocess
+        import sys
+
+        from tests.helpers import ROOT, make_contact
+
+        package = self.root / "review-package"
+        rows = [
+            make_contact(name="Example %s" % i, url="https://www.linkedin.com/in/batch-%s/" % i)
+            for i in range(10)
+        ]
+        self.registry.write_text(json.dumps(rows), encoding="utf-8")
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "contacts.py"),
+                "--registry",
+                str(self.registry),
+                "review-batch",
+                "--export",
+                str(package),
+            ],
+            cwd=self.root,
+            env=self.environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)["data"]
+        self.assertEqual(data["handoff_argv"][1], str(ROOT / "contacts.py"))
+        handoff = subprocess.run(
+            data["handoff_argv"],
+            cwd=self.root,
+            env=self.environment,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(handoff.returncode, 0, handoff.stderr)
+        self.assertIn("Example 0", handoff.stdout)

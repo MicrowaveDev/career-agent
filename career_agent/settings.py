@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = Path(os.environ.get('CAREER_AGENT_CONFIG', ROOT / 'config.json')).expanduser().resolve()
 
 

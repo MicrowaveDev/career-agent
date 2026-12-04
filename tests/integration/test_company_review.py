@@ -3,8 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-import company_context
-import contacts
+from career_agent import company_context, contacts
 from tests.fixtures.html import PROFILE_URL as URL
 from tests.helpers import CompanyReviewFixture, RegistryTestCase
 

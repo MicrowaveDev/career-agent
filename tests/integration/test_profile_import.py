@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from unittest.mock import patch
 
-import contacts
+from career_agent import contacts
 from tests.helpers import CONTACT_URL as URL
 from tests.helpers import SCRIPT, RegistryTestCase
 

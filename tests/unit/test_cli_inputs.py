@@ -6,7 +6,7 @@ import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
 
-import contacts
+from career_agent import contacts
 
 
 class CLIInputs(unittest.TestCase):

@@ -3,8 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import contacts
-import priorities
+from career_agent import contacts, priorities
 
 
 class ResumeMigration(unittest.TestCase):

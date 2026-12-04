@@ -4,6 +4,16 @@ A local-first CLI for agent-assisted career outreach: saved HTML, independent pr
 
 **No browser automation or message sending.** You save HTML yourself; the tool never reads active tabs, executes page scripts, fetches profiles or sends invitations.
 
+## Repository layout
+
+- `career_agent/`: application implementation and internal Python modules.
+- `contacts.py`, `benchmark.py`: thin CLI entry points; existing commands stay the same.
+- `tests/`: unit and integration suites with synthetic fixtures.
+- `inbox/`, `resumes/`, `reports/`: local HTML, CVs and generated evidence.
+- `config.json`, `contacts.json`: ignored local configuration and registry.
+
+Keep implementation inside `career_agent/`, using relative imports. Data paths resolve from the repository root, independently of the current working directory. Running the CLI does not require installing a package.
+
 ## Setup
 
 ```sh

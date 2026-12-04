@@ -1,6 +1,6 @@
 import unittest
 
-import company_outreach as company
+from career_agent import company_outreach as company
 
 
 class CompanyIdentity(unittest.TestCase):

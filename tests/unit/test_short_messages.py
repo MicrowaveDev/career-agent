@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-import contacts
+from career_agent import contacts
 from tests.helpers import ROOT
 
 

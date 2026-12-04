@@ -1,6 +1,6 @@
 import unittest
 
-import name_lookup
+from career_agent import name_lookup
 
 
 class NameLookup(unittest.TestCase):

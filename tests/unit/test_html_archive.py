@@ -4,7 +4,7 @@ import unittest
 from hashlib import sha256
 from pathlib import Path
 
-import html_archive
+from career_agent import html_archive
 
 
 class TestArchiveFiles(unittest.TestCase):

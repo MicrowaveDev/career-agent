@@ -2,7 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 
-import contacts
+from career_agent import contacts
 from tests.helpers import RegistryTestCase
 
 

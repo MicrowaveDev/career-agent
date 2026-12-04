@@ -1,6 +1,6 @@
 import unittest
 
-import contacts
+from career_agent import contacts
 
 URL = "https://www.linkedin.com/in/test/"
 

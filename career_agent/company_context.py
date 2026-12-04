@@ -2,10 +2,10 @@
 from hashlib import sha256
 import json
 from pathlib import Path
-from settings import review_context
+from .settings import review_context
 import re
 from urllib.parse import urlsplit, urljoin, urlunsplit
-from html_profile import SavedHTML, clean
+from .html_profile import SavedHTML, clean
 
 
 def company_html(path, now):

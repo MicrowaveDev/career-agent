@@ -8,7 +8,7 @@ from contextlib import redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 
-import contacts
+from career_agent import contacts
 from tests.fixtures.html import PROFILE_HTML as FIXTURE
 from tests.fixtures.html import PROFILE_URL as URL
 

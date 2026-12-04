@@ -49,7 +49,7 @@ def install_test_configuration():
     global _TEST_ENVIRONMENT
     if _TEST_ENVIRONMENT is not None:
         return
-    if "settings" in sys.modules or "contacts" in sys.modules:
+    if "career_agent.settings" in sys.modules or "career_agent.contacts" in sys.modules:
         raise RuntimeError("Import tests before application modules to isolate candidate settings")
     _TEST_ENVIRONMENT = tempfile.TemporaryDirectory(prefix="career-agent-test-settings-")
     path = write_candidate_config(Path(_TEST_ENVIRONMENT.name))
@@ -87,7 +87,7 @@ class RegistryTestCase(unittest.TestCase):
 
     def setUp(self):
         super().setUp()
-        import contacts
+        from career_agent import contacts
 
         self.directory = tempfile.TemporaryDirectory(prefix="career-agent-test-")
         self.addCleanup(self.directory.cleanup)
@@ -103,7 +103,7 @@ class RegistryTestCase(unittest.TestCase):
 
     def run_cli(self, *flags, code=0, stdin=None, subprocess_mode=None):
         """Exercise main/envelope in process; opt into real processes at boundaries."""
-        import contacts
+        from career_agent import contacts
 
         argv = [sys.executable, str(SCRIPT), "--registry", str(self.registry), *flags]
         if subprocess_mode is None:
@@ -162,7 +162,7 @@ class RegistryTestCase(unittest.TestCase):
 
     def populate(self, count=10):
         """Seed existing contacts; add-command behavior has its own lifecycle tests."""
-        import contacts
+        from career_agent import contacts
 
         rows = [
             make_contact(
@@ -206,7 +206,7 @@ class RegistryTestCase(unittest.TestCase):
 
 def make_contact(name="Example", url="https://www.linkedin.com/in/example/", **fields):
     """Synthetic pending record; callers explicitly opt into approvals/sends."""
-    import contacts
+    from career_agent import contacts
 
     return {
         "name": name,
@@ -236,7 +236,7 @@ class CompanyReviewFixture:
     """Plain fixture object, never a borrowed TestCase/setUp lifecycle."""
 
     def __init__(self, root):
-        import contacts
+        from career_agent import contacts
         from tests.fixtures.html import COMPANY_HTML, PROFILE_HTML
 
         self.root = root
@@ -257,8 +257,7 @@ class CompanyReviewFixture:
         return self.parser.parse_args(["--registry", str(self.registry), *flags])
 
     def snapshot(self, with_company=True):
-        import company_context
-        import contacts
+        from career_agent import company_context, contacts
 
         value = contacts.local_html_profile(self.profile)
         value["company_evidence"] = (
@@ -305,7 +304,7 @@ class CompanyReviewFixture:
         }
 
     def apply(self, decision):
-        import contacts
+        from career_agent import contacts
         from tests.fixtures.html import PROFILE_URL
 
         path = self.root / "review.json"

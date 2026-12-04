@@ -1,10 +1,10 @@
 """Persist subagent judgments; ranking itself does not access a model or browser."""
-import company_outreach
+from . import company_outreach
 from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
-from settings import review_context
+from .settings import review_context
 
 
 def eligible(record):

@@ -14,7 +14,7 @@ python -m unittest tests.integration.test_messages
 - `fixtures/html.py`: synthetic HTML shared by tests. No real contact information.
 - `helpers.py`: temporary registries/CVs, contact factory, plain company-review fixture and immutable CLI results. `CLIResult.stdout/stderr` are the original streams; `.data` exposes decoded JSON without modifying those streams.
 
-`tests/__init__.py` installs a temporary candidate configuration **before importing application modules**. It overrides an inherited CAREER_AGENT_CONFIG for the test process and restores it at exit. Child processes inherit the sandbox configuration. Do not import contacts/settings before importing tests in a custom runner. A regression test poisons the inherited config path and rejects any attempt to open it.
+`tests/__init__.py` installs a temporary candidate configuration **before importing application modules**. It overrides an inherited CAREER_AGENT_CONFIG for the test process and restores it at exit. Child processes inherit the sandbox configuration. Do not import career_agent.contacts/career_agent.settings before importing tests in a custom runner. A regression test poisons the inherited config path and rejects any attempt to open it.
 
 Use a test fixture object or RegistryTestCase/HTMLTestCase for shared setup; never call another TestCase's setUp manually or borrow its lifecycle methods. Fixture seeding writes synthetic pre-existing records directly to the temporary registry. Application mutations go through the real application code. Only test CLI startup/streams/exit codes/stdin in subprocesses; keep a timeout on each child process.
 
