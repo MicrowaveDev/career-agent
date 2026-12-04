@@ -1,12 +1,12 @@
 {
   "candidate": {
-    "name": "Your Name",
-    "location": "Your city",
-    "years_experience": 10,
+    "name": "",
+    "location": "",
+    "years_experience": null,
     "work_authorization": "",
-    "target_role": "Senior Software Engineer",
-    "preferences": "Describe remote/hybrid locations and other constraints",
-    "summary": "Describe verified skills and experience"
+    "target_role": "",
+    "preferences": "",
+    "summary": ""
   },
   "resumes": {
     "bn": {
@@ -25,5 +25,7 @@
       "pdf": "resumes/ai.pdf",
       "source": "resumes/ai.md"
     }
-  }
+  },
+  "messages_file": "messages.local.json",
+  "timezone": "UTC"
 }

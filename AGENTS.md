@@ -8,6 +8,10 @@ Users save LinkedIn profile HTML in the repository's root `inbox/` directory. Do
 
 Keep contacts.json, config.json, HTML, resume files and generated evidence/reports local. They are ignored by Git. Never stage them or force-add ignored files. Put generated review packages and benchmark output in `reports/`, not beside source code.
 
+## Initial setup
+
+Start a new installation with `python3 contacts.py setup`. If ready=false or a command returns setup_required, read the absolute next_action.instructions_file (ONBOARDING.md), request the missing CVs/preferences/message examples, and fill ignored local config and messages from supplied evidence. Wait for missing materials; never invent candidate facts or import/mark sends to test setup. No message JSON is shipped. Preserve existing local data and keep message files ignored unless a developer explicitly opts them into Git. Only configured supplied CV codes may be selected. A single CV is sufficient.
+
 ## Candidate configuration
 
 Read the local candidate goals and CV sources from config.json. Do not assume a candidate's name, location, work authorization, experience or eligibility. Resume codes: bn=backend, fr=frontend/full-stack, pr=application/product architecture, ai=AI applications/developer tools. Pick ai for explicit LLM/RAG/evaluation/agentic/developer-tool work, not generic AI company branding or ML research. Unknown facts stay unknown. A connection is useful without a confirmed vacancy, but a company/person location is not hiring eligibility.

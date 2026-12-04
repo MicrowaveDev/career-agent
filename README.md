@@ -10,7 +10,7 @@ A local-first CLI for agent-assisted career outreach: saved HTML, independent pr
 - `contacts.py`, `benchmark.py`: thin CLI entry points; existing commands stay the same.
 - `tests/`: unit and integration suites with synthetic fixtures.
 - `inbox/`, `resumes/`, `reports/`: local HTML, CVs and generated evidence.
-- `config.json`, `contacts.json`: ignored local configuration and registry.
+- `config.json`, `messages.local.json`, `contacts.json`: ignored local configuration, drafts and registry.
 
 Keep implementation inside `career_agent/`, using relative imports. Data paths resolve from the repository root, independently of the current working directory. Running the CLI does not require installing a package.
 
@@ -20,8 +20,11 @@ Keep implementation inside `career_agent/`, using relative imports. Data paths r
 git clone https://github.com/MicrowaveDev/career-agent.git
 cd career-agent
 cp config.example.json config.json
+python3 contacts.py setup
 python3 contacts.py help
 ```
+
+Run `python3 contacts.py setup` to see missing data and the absolute path to [ONBOARDING.md](ONBOARDING.md). The agent follows that file to request your CV(s), goals and message examples, then fills private configuration and drafts from what you provide. One supplied CV is enough; remove unused resume entries from config.json. No message JSON or personal outreach text is shipped. `messages_file` selects an ignored local JSON (by default messages.local.json next to config.json); its schema is in [MESSAGES.md](MESSAGES.md). A developer can explicitly opt a chosen message file into Git by changing .gitignore.
 
 Edit the ignored `config.json` with your own candidate details, preferences and local CV paths. Put PDF/Markdown CVs in `resumes/`, or configure absolute paths. Four CV codes are supported: `bn` (backend), `fr` (frontend/full-stack), `pr` (application architecture), `ai` (AI applications/developer tools). The legacy `am` code maps to `pr`.
 
@@ -112,4 +115,4 @@ The stdlib unittest suite is organized into `tests/unit`, `tests/integration`, s
 
 GitHub Actions runs tests on Python 3.9, 3.12 and 3.13. Optional Ruff checks are declared in requirements-dev.txt and pyproject.toml; neither the application nor the tests require third-party packages to run.
 
-No personal registry, HTML, resumes, configuration or generated reports are tracked. `.gitignore` protects the normal local locations; inspect `git diff --cached` before publishing changes.
+The root .gitignore uses an explicit engine/documentation/test allowlist: new root files are private by default. No personal registry, messages, HTML, resumes, configuration or generated reports are tracked. `.gitignore` protects the normal local locations; inspect `git diff --cached` before publishing changes.

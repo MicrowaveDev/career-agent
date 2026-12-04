@@ -22,6 +22,10 @@ _TEST_ENVIRONMENT = None
 
 def write_candidate_config(root):
     """Write synthetic candidate settings and placeholder PDFs to a temp directory."""
+    from tests.fixtures.messages import message_templates
+
+    messages = root / "messages.local.json"
+    messages.write_text(json.dumps(message_templates()), encoding="utf-8")
     resumes = {}
     for code in ("bn", "fr", "pr", "ai"):
         pdf = root / (code + ".pdf")
@@ -37,6 +41,8 @@ def write_candidate_config(root):
                     "years_experience": 10,
                 },
                 "resumes": resumes,
+                "messages_file": str(messages),
+                "timezone": "Europe/Lisbon",
             }
         ),
         encoding="utf-8",

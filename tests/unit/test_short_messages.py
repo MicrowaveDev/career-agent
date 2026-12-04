@@ -1,9 +1,8 @@
-import json
 import unittest
 from unittest.mock import patch
 
 from career_agent import contacts
-from tests.helpers import ROOT
+from tests.fixtures.messages import message_templates
 
 
 class ShortMessages(unittest.TestCase):
@@ -17,7 +16,7 @@ class ShortMessages(unittest.TestCase):
         self.addCleanup(patcher.stop)
 
     def test_all_variants_handle_long_names_and_companies_without_truncating(self):
-        templates = json.loads((ROOT / "messages.json").read_text())
+        templates = message_templates()
         texts = set()
         for role, resumes in templates.items():
             for resume, template in resumes.items():

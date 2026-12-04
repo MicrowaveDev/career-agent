@@ -33,5 +33,5 @@ def review_context():
     return ('Use the candidate goals and CV sources below. Do not invent missing qualifications or preferences.\n'
             + json.dumps({'candidate': CANDIDATE, 'resumes': {
                 code: {**CONFIG.get('resumes', {}).get(code, {}), 'pdf': str(path),
-                       'source': str(local_path(CONFIG.get('resumes', {}).get(code, {}).get('source', 'resumes/%s.md' % code)))}
-                for code, path in RESUMES.items()}}, ensure_ascii=False, indent=2) + '\n')
+                       'source': str(local_path(CONFIG['resumes'][code]['source'])) if CONFIG['resumes'][code].get('source') else None}
+                for code, path in RESUMES.items() if code in CONFIG.get('resumes', {})}}, ensure_ascii=False, indent=2) + '\n')

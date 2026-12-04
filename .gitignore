@@ -1,13 +1,27 @@
-# Local state and personal source files must never be published.
-/contacts.json
-/config.json
+# Publish engine code, documentation and synthetic tests only.
+# New root files are private unless deliberately added to this allowlist.
+/*
+!/.gitignore
+!/.github/
+!/AGENTS.md
+!/ONBOARDING.md
+!/MESSAGES.md
+!/README.md
+!/contacts.py
+!/benchmark.py
+!/career_agent/
+!/tests/
+!/config.example.json
+!/pyproject.toml
+!/requirements-dev.txt
+!/inbox/
+!/resumes/
+
+# User material stays local even in the supported input directories.
 /inbox/*
 !/inbox/README.md
 /resumes/*
 !/resumes/README.md
-/reports/
-/review-packages/
-/priority-packages/
 *.html
 *.htm
 *.mhtml
@@ -16,18 +30,16 @@
 *.stdout
 *.stderr
 *.jsonl
+*.json
+!/config.example.json
 __pycache__/
 *.py[cod]
 .venv/
 .env
 .env.*
 .DS_Store
-
-# Generated JSON anywhere is private unless it is a shipped template.
-*.json
-!/messages.json
-!/config.example.json
+.ruff_cache/
 .contacts-*
 
-# Optional development tooling cache.
-.ruff_cache/
+# To publish a particular message file, a developer must explicitly add a
+# final exception here. Onboarding never changes this policy.

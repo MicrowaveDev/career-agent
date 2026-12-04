@@ -1,9 +1,27 @@
 # Message variants
 
-messages.json contains 12 role/CV combinations, each with `body` (full) and `short_body` (at most 300 rendered characters). Roles: hr, developer, founder. CVs: bn, fr, pr, ai.
+No message JSON is shipped. Personal drafts are ignored by Git by default. A developer may explicitly opt a chosen file into version control by adjusting .gitignore; onboarding must never do this automatically.
 
-Candidate details are populated from local config.json: candidate_name, location, years_experience and work_authorization_phrase. The registry supplies greeting and company_phrase. Edit templates for your verified experience and preferences; don't treat example text as evidence of qualifications.
+Create `messages.local.json` using this shape for each configured CV and each contact role (`hr`, `developer`, `founder`):
 
-Full drafts include a separate local PDF link and assume an attached CV. Short drafts have no subject, attachment claim or PDF link; only body is shown. Rendering checks length before optional send bookkeeping and can reduce company/greeting personalization without cutting sentences.
+```json
+{
+  "hr": {
+    "fr": {"subject": null, "body": null, "short_body": null}
+  },
+  "developer": {
+    "fr": {"subject": null, "body": null, "short_body": null}
+  },
+  "founder": {
+    "fr": {"subject": null, "body": null, "short_body": null}
+  }
+}
+```
 
-Use `message URL` or `message URL --short`. These commands never send messages. --mark-sent is only for an explicitly authorized local convention; --rewrite rephrases a previously requested draft without a second mark. Normal review/history gates remain. Do not publish local candidate configuration, CVs or contact data.
+This is a schema example, not ready content. Replace fr with the supplied CV code(s) and fill drafts from the user's materials.
+
+Run `python3 contacts.py setup` to check local readiness. Missing CVs, candidate details or drafts return an absolute `instructions_file` pointing to [ONBOARDING.md](ONBOARDING.md). The agent requests materials and fills the ignored `config.json` and `messages.local.json` from them. Configure `messages_file` relative to config.json (absolute paths also work). Only configured CV codes need filled variants; do not invent extra CVs.
+
+Full `body` is returned with a separate local PDF link. `short_body` must render to at most 300 characters, without attachment claims or PDF links. `subject` is literal text or null. Allowed body placeholders: greeting, company_phrase, candidate_name, location, years_experience, work_authorization_phrase. Do not use unknown years in a template.
+
+Use `message URL` or `message URL --short`. They never send messages. --mark-sent only records an explicitly authorized local convention, after setup and rendering succeed. --rewrite rephrases an earlier requested draft without another mark. Normal review/history gates remain.
