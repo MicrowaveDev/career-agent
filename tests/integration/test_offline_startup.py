@@ -8,7 +8,7 @@ from contextlib import redirect_stderr
 from pathlib import Path
 from unittest.mock import patch
 
-from career_agent import contacts
+from career_agent import cli, contacts
 from tests.fixtures.html import PROFILE_HTML as FIXTURE
 from tests.fixtures.html import PROFILE_URL as URL
 
@@ -19,7 +19,7 @@ class OfflineStartup(unittest.TestCase):
             root = Path(folder)
             registry = root / "new-data" / "contacts.json"
             html = root / "person.html"
-            parser, _ = contacts.build_parser()
+            parser, _ = cli.build_parser()
 
             def args(*flags):
                 return parser.parse_args(["--registry", str(registry), *flags])
@@ -41,7 +41,7 @@ class OfflineStartup(unittest.TestCase):
             self.assertEqual(json.loads(registry.read_text())[0]["linkedin_url"], URL)
 
     def test_removed_browser_commands_and_flags_are_not_registered(self):
-        parser, _ = contacts.build_parser()
+        parser, _ = cli.build_parser()
         for argv in [
             ("browser-tab",),
             ("browser-prefetch",),

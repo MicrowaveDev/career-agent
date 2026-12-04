@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from career_agent import contacts
+from career_agent import cli, contacts
 from tests.helpers import RegistryTestCase
 
 
@@ -181,7 +181,7 @@ class TestMessages(RegistryTestCase):
         batch = self.run_cli("review-batch").data
         contact = batch["contacts"][0]
         self.decide(contact, batch)
-        parser, _ = contacts.build_parser()
+        parser, _ = cli.build_parser()
         args = parser.parse_args(
             [
                 "--registry",

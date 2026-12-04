@@ -39,7 +39,7 @@ jobs:
         run: python -m unittest discover -s tests -t . -v
 
   style:
-    name: Test style
+    name: Python style
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -50,5 +50,5 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install -r requirements-dev.txt
-      - run: ruff check tests
-      - run: ruff format --check tests
+      - run: ruff check career_agent contacts.py benchmark.py tests
+      - run: ruff format --check career_agent contacts.py benchmark.py tests

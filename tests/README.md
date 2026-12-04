@@ -10,7 +10,7 @@ python -m unittest tests.integration.test_messages
 ```
 
 - `unit/`: isolated parsers, matching, rendering, evidence quality and archive components. No subprocesses.
-- `integration/`: application workflows through `contacts.main()` or the application API, plus a small set of real CLI/benchmark subprocess boundaries.
+- `integration/`: application workflows through `cli.main()` or the application API, plus a small set of real CLI/benchmark subprocess boundaries.
 - `fixtures/html.py`: synthetic HTML shared by tests. No real contact information.
 - `helpers.py`: temporary registries/CVs, contact factory, plain company-review fixture and immutable CLI results. `CLIResult.stdout/stderr` are the original streams; `.data` exposes decoded JSON without modifying those streams.
 
@@ -22,8 +22,8 @@ There is no pytest dependency. Optional development style checks:
 
 ```sh
 python -m pip install -r requirements-dev.txt
-ruff check tests
-ruff format --check tests
+ruff check career_agent contacts.py benchmark.py tests
+ruff format --check career_agent contacts.py benchmark.py tests
 ```
 
 GitHub Actions runs the complete suite on Python 3.9, 3.12 and 3.13, with a separate style job. Runtime code does not require Ruff.

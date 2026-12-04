@@ -61,6 +61,9 @@ def install_test_configuration():
     path = write_candidate_config(Path(_TEST_ENVIRONMENT.name))
     previous = os.environ.get("CAREER_AGENT_CONFIG")
     os.environ["CAREER_AGENT_CONFIG"] = str(path)
+    from career_agent import settings
+
+    settings.ensure_loaded()
 
     def cleanup():
         if previous is None:
@@ -93,7 +96,7 @@ class RegistryTestCase(unittest.TestCase):
 
     def setUp(self):
         super().setUp()
-        from career_agent import contacts
+        from career_agent import cli
 
         self.directory = tempfile.TemporaryDirectory(prefix="career-agent-test-")
         self.addCleanup(self.directory.cleanup)
@@ -102,14 +105,14 @@ class RegistryTestCase(unittest.TestCase):
         self.registry.write_text("[]\n", encoding="utf-8")
         self.config = write_candidate_config(self.root)
         self.environment = dict(os.environ, CAREER_AGENT_CONFIG=str(self.config))
-        self.parser, _ = contacts.build_parser()
+        self.parser, _ = cli.build_parser()
 
     def args(self, *flags):
         return self.parser.parse_args(["--registry", str(self.registry), *flags])
 
     def run_cli(self, *flags, code=0, stdin=None, subprocess_mode=None):
         """Exercise main/envelope in process; opt into real processes at boundaries."""
-        from career_agent import contacts
+        from career_agent import cli
 
         argv = [sys.executable, str(SCRIPT), "--registry", str(self.registry), *flags]
         if subprocess_mode is None:
@@ -128,7 +131,7 @@ class RegistryTestCase(unittest.TestCase):
                 redirect_stderr(err),
             ):
                 try:
-                    status = contacts.main()
+                    status = cli.main()
                 except SystemExit as error:
                     status = error.code
             stdout, stderr = out.getvalue(), err.getvalue()
@@ -242,7 +245,7 @@ class CompanyReviewFixture:
     """Plain fixture object, never a borrowed TestCase/setUp lifecycle."""
 
     def __init__(self, root):
-        from career_agent import contacts
+        from career_agent import cli
         from tests.fixtures.html import COMPANY_HTML, PROFILE_HTML
 
         self.root = root
@@ -257,7 +260,7 @@ class CompanyReviewFixture:
         self.company.write_text(COMPANY_HTML, encoding="utf-8")
         self.registry = root / "contacts.json"
         self.registry.write_text("[]\n", encoding="utf-8")
-        self.parser, _ = contacts.build_parser()
+        self.parser, _ = cli.build_parser()
 
     def args(self, *flags):
         return self.parser.parse_args(["--registry", str(self.registry), *flags])

@@ -6,7 +6,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from career_agent import contacts, priorities
+from career_agent import cli, contacts, priorities
 
 
 class Priorities(unittest.TestCase):
@@ -15,7 +15,7 @@ class Priorities(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.registry = self.root / "contacts.json"
-        self.parser, _ = contacts.build_parser()
+        self.parser, _ = cli.build_parser()
 
     def row(self, name, priority=None, rank=1, **extra):
         row = {
@@ -139,7 +139,7 @@ class Priorities(unittest.TestCase):
             ["--registry", str(self.registry), "list", "--unsent", "--role", "hr"]
         )
         # An empty filtered list must not resurrect hidden colleagues in next_action.
-        action = contacts.next_action(args, [])
+        action = cli.next_action(args, [])
         self.assertNotEqual(action.get("argv", [])[-1:], [rows[1]["linkedin_url"]])
         self.assertEqual(self.registry.read_bytes(), before)
 

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from career_agent import contacts, priorities
+from career_agent import cli, contacts, priorities
 
 
 class ResumeMigration(unittest.TestCase):
@@ -40,7 +40,7 @@ class ResumeMigration(unittest.TestCase):
             loaded = contacts.read_registry(path)
             self.assertEqual(loaded[0]["resume"], "pr")
             self.assertEqual(path.read_bytes(), before)
-            parser, _ = contacts.build_parser()
+            parser, _ = cli.build_parser()
             result = contacts.execute(
                 parser.parse_args(["--registry", str(path), "migrate-resumes"])
             )
@@ -75,7 +75,7 @@ class ResumeMigration(unittest.TestCase):
             self.assertEqual(path.read_bytes(), before)
 
     def test_legacy_cli_alias_and_pdf(self):
-        parser, _ = contacts.build_parser()
+        parser, _ = cli.build_parser()
         self.assertEqual(parser.parse_args(["list", "--resume", "am"]).resume, "pr")
         self.assertEqual(parser.parse_args(["list", "--resume", "pr"]).resume, "pr")
         self.assertEqual(set(contacts.RESUMES), {"bn", "fr", "pr", "ai"})

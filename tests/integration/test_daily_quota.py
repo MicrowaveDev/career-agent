@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from career_agent import contacts
+from career_agent import cli, contacts
 
 
 class DailyQuota(unittest.TestCase):
@@ -16,7 +16,7 @@ class DailyQuota(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.registry = self.root / "contacts.json"
-        self.parser, _ = contacts.build_parser()
+        self.parser, _ = cli.build_parser()
 
     def seed(self, count):
         rows = [

@@ -6,12 +6,12 @@ import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
 
-from career_agent import contacts
+from career_agent import cli
 
 
 class CLIInputs(unittest.TestCase):
     def setUp(self):
-        self.parser, _ = contacts.build_parser()
+        self.parser, _ = cli.build_parser()
 
     def test_positional_url_aliases_keep_existing_flags(self):
         url = "https://www.linkedin.com/in/example/"

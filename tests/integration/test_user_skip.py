@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from career_agent import contacts
+from career_agent import cli, contacts
 
 
 class UserSkip(unittest.TestCase):
@@ -12,7 +12,7 @@ class UserSkip(unittest.TestCase):
         self.addCleanup(self.folder.cleanup)
         self.registry = Path(self.folder.name) / "contacts.json"
         self.registry.write_text("[]")
-        self.parser, _ = contacts.build_parser()
+        self.parser, _ = cli.build_parser()
         self.url = "https://www.linkedin.com/in/example/"
 
     def run_command(self, *argv):

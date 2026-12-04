@@ -5,8 +5,14 @@ from pathlib import Path
 from string import Formatter
 
 ROLES = ("hr", "developer", "founder")
-FIELDS = {"greeting", "company_phrase", "candidate_name", "location", "years_experience",
-          "work_authorization_phrase"}
+FIELDS = {
+    "greeting",
+    "company_phrase",
+    "candidate_name",
+    "location",
+    "years_experience",
+    "work_authorization_phrase",
+}
 
 
 def messages_path(base, config_path, config):
@@ -73,24 +79,42 @@ def status(base, config_path, config, candidate, resumes, resume=None, renderer=
                             missing.append("candidate.years_experience: required by " + prefix)
                 except ValueError as error:
                     missing.append(prefix + ": " + str(error))
-            if isinstance(template, dict) and template.get("subject") is not None and not isinstance(template["subject"], str):
+            if (
+                isinstance(template, dict)
+                and template.get("subject") is not None
+                and not isinstance(template["subject"], str)
+            ):
                 missing.append("messages.%s.%s.subject: use text or null" % (role, code))
             if renderer and len(missing) == before_template:
                 try:
-                    for name, company in (("Alex", "Example Inc"), ("Longname" * 100, "Company" * 100)):
+                    for name, company in (
+                        ("Alex", "Example Inc"),
+                        ("Longname" * 100, "Company" * 100),
+                    ):
                         contact = {"name": name, "company": {"name": company}}
                         renderer(template, contact)
                         renderer(template, contact, short=True)
                 except (ValueError, KeyError) as error:
                     missing.append("messages.%s.%s: %s" % (role, code, error))
-    return {"ready": not missing, "missing": missing, "resume_codes": codes,
-            "config_file": str(config_path), "messages_file": str(path),
-            "instructions_file": str(base / "ONBOARDING.md")}
+    return {
+        "ready": not missing,
+        "missing": missing,
+        "resume_codes": codes,
+        "config_file": str(config_path),
+        "messages_file": str(path),
+        "instructions_file": str(base / "ONBOARDING.md"),
+    }
 
 
 def next_action(result):
     if result["ready"]:
-        return {"type": "agent", "instruction": "Local setup is ready. Continue the requested workflow; no sends or imports were performed."}
-    return {"type": "agent", "instructions_file": result["instructions_file"],
-            "instruction": "Read instructions_file. Request missing CVs, candidate goals and message examples from the user; fill private configuration and drafts only from supplied materials. Run contacts.py setup again. Do not invent qualifications, overwrite existing data or mark sends.",
-            "missing": result["missing"]}
+        return {
+            "type": "agent",
+            "instruction": "Local setup is ready. Continue the requested workflow; no sends or imports were performed.",
+        }
+    return {
+        "type": "agent",
+        "instructions_file": result["instructions_file"],
+        "instruction": "Read instructions_file. Request missing CVs, candidate goals and message examples from the user; fill private configuration and drafts only from supplied materials. Run contacts.py setup again. Do not invent qualifications, overwrite existing data or mark sends.",
+        "missing": result["missing"],
+    }

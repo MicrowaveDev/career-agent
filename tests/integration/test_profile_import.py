@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from unittest.mock import patch
 
-from career_agent import contacts
+from career_agent import cli, contacts
 from tests.helpers import CONTACT_URL as URL
 from tests.helpers import SCRIPT, RegistryTestCase
 
@@ -192,7 +192,7 @@ class TestProfileImport(RegistryTestCase):
             "captured_at": "2026-11-30T18:00:00Z",
             "evidence": {"top_card": "Example\nFounder"},
         }
-        parser, _ = contacts.build_parser()
+        parser, _ = cli.build_parser()
         args = parser.parse_args(
             [
                 "--registry",
@@ -219,7 +219,7 @@ class TestProfileImport(RegistryTestCase):
         self.assertTrue(result["created"])
         self.assertEqual(result["contact"]["channel"], "free_inmail")
         self.assertEqual(result["contact"]["previous_message"], "not_found")
-        compact = contacts.output_data(args, result)
+        compact = cli.output_data(args, result)
         self.assertNotIn("profile_snapshot", compact["contact"])
         self.assertEqual(compact["observed_profile"]["excerpts"]["top_card"], "Example\nFounder")
         self.assertEqual(compact["observed_profile"]["captured_at"], snapshot["captured_at"])
@@ -248,7 +248,7 @@ class TestProfileImport(RegistryTestCase):
             },
         }
         path = Path(self.directory.name) / "full-profile.json"
-        parser, _ = contacts.build_parser()
+        parser, _ = cli.build_parser()
         args = parser.parse_args(
             [
                 "--registry",
@@ -266,10 +266,10 @@ class TestProfileImport(RegistryTestCase):
         with patch.object(contacts, "local_html_profile", return_value=snapshot):
             result = contacts.execute(args)
         self.assertEqual(json.loads(path.read_text()), snapshot)
-        compact = contacts.output_data(args, result)
+        compact = cli.output_data(args, result)
         self.assertTrue(compact["excerpt_truncated"]["about"])
         self.assertEqual(compact["snapshot_file"], str(path.resolve()))
-        action = contacts.next_action(args, result)
+        action = cli.next_action(args, result)
         self.assertEqual(action["snapshot_file"], str(path.resolve()))
         self.assertIn(str(path.resolve()), action["save_argv"])
         with self.assertRaises(ValueError):

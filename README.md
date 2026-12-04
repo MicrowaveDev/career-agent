@@ -6,7 +6,7 @@ A local-first CLI for agent-assisted career outreach: saved HTML, independent pr
 
 ## Repository layout
 
-- `career_agent/`: application implementation and internal Python modules.
+- `career_agent/`: application implementation; `cli.py` owns argument parsing, response envelopes and agent handoffs.
 - `contacts.py`, `benchmark.py`: thin CLI entry points; existing commands stay the same.
 - `tests/`: unit and integration suites with synthetic fixtures.
 - `inbox/`, `resumes/`, `reports/`: local HTML, CVs and generated evidence.
@@ -31,6 +31,20 @@ Edit the ignored `config.json` with your own candidate details, preferences and 
 Save profiles as `.html`/`.htm` directly in **`inbox/` at the repository root**. Keep the optional browser-created `*_files` directory beside its HTML. MHTML and archives are not supported.
 
 There is no registry to initialize manually. A missing `contacts.json` is treated as empty; the first successful import creates it atomically. Read-only commands and malformed HTML do not create it. Invalid existing JSON is rejected rather than overwritten. `--registry FILE` chooses a different local registry. There is no daily import cap.
+
+## Working with an agent
+
+The CLI does not call an AI model or create agents. Use an agent environment that can read local HTML/PDF/text files, run argv with stdin, and delegate work to an independent reviewer with a fresh context. If your environment cannot spawn subagents, open a separate clean chat with the same local-file/tool access and give it the generated task file. A separate company analyst is needed only for unclear HR scope when company HTML was supplied. One agent should write the registry at a time.
+
+A complete interaction looks like this:
+
+1. Ask the primary agent to read AGENTS.md and run `python3 contacts.py setup`. It follows ONBOARDING.md for missing CVs, goals or drafts.
+2. Save a profile as `inbox/person.html`, then ask the primary agent to prepare it for independent review. It runs `python3 contacts.py profile inbox/person.html --export-review reports/person-review --summary`.
+3. Pass the returned `data.review_package.task_file` to a new reviewer context: “Read this task file and all referenced local evidence. Make your own decision, fill review.json and run its exact apply_argv once. Do not generate messages or mark sends.” For unclear HR scope with company evidence, that reviewer delegates the company assessment to another independent context first.
+4. Return the reviewer's apply result to the primary agent. An approved import already includes priority; `python3 contacts.py top --limit 10` obtains the queue.
+5. Request a draft for a selected profile. The agent runs `message URL` and returns the text and CV link. You send it yourself. A send record is made only under the explicit bookkeeping rules described below.
+
+`setup` reports missing local materials. Malformed configuration returns `invalid_config` with the field and instruction path, before any registry writes; `help` remains available to repair it.
 
 ## Import and independent review
 
@@ -78,7 +92,7 @@ python3 contacts.py skip https://www.linkedin.com/in/example/ --name "Alice Exam
 
 ## Messages and send history
 
-There are 12 role/CV combinations, each with full and short templates in [messages.json](messages.json). Personalization comes from the ignored configuration. Full drafts include the local PDF link; short drafts are at most 300 body characters and never claim a CV is attached. Long personalization is reduced without cutting sentences.
+Each configured CV has full and short variants for hr, developer and founder contacts. Personal drafts live in the ignored messages file described in [MESSAGES.md](MESSAGES.md); no templates containing candidate claims are shipped. Personalization comes from the ignored configuration. Full drafts include the local PDF link; short drafts are at most 300 body characters and never claim a CV is attached. Long personalization is reduced without cutting sentences.
 
 Drafting is read-only. `message URL --mark-sent` is an explicit bookkeeping option for users who choose to count a draft request as a send record; source is `message_request`, not verified delivery. `mark-sent URL` records user-confirmed sending. Both preserve the first date and derive company-contacted peer markers, not personal sends for colleagues. No command transmits a message.
 
@@ -116,3 +130,7 @@ The stdlib unittest suite is organized into `tests/unit`, `tests/integration`, s
 GitHub Actions runs tests on Python 3.9, 3.12 and 3.13. Optional Ruff checks are declared in requirements-dev.txt and pyproject.toml; neither the application nor the tests require third-party packages to run.
 
 The root .gitignore uses an explicit engine/documentation/test allowlist: new root files are private by default. No personal registry, messages, HTML, resumes, configuration or generated reports are tracked. `.gitignore` protects the normal local locations; inspect `git diff --cached` before publishing changes.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development checks, synthetic fixtures and pull-request conventions. Licensed under [MIT](LICENSE).

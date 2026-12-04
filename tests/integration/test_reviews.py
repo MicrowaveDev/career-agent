@@ -2,7 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from career_agent import contacts
+from career_agent import cli, contacts
 from tests.helpers import RegistryTestCase
 
 
@@ -245,7 +245,7 @@ class TestReviews(RegistryTestCase):
 
     def test_review_pages_preserve_all_evidence_and_never_mutate_registry(self):
         records = self.populate()
-        parser, _ = contacts.build_parser()
+        parser, _ = cli.build_parser()
         # Feed deliberately large full evidence without writing synthetic production data.
         for index, row in enumerate(records):
             row["profile_snapshot"] = {
@@ -294,12 +294,12 @@ class TestReviews(RegistryTestCase):
         for record in records[:7]:
             self.decide(record, old_batch)
         old_stored = json.loads(self.registry.read_text())[:10]
-        parser, _ = contacts.build_parser()
+        parser, _ = cli.build_parser()
         args = parser.parse_args(
             ["--registry", str(self.registry), "get", "--url", records[-1]["linkedin_url"]]
         )
         result = contacts.execute(args)
-        action = contacts.next_action(args, result)
+        action = cli.next_action(args, result)
         self.assertEqual(action["type"], "user")
         self.assertEqual(action["review_queue"]["assigned_pending_count"], 3)
         self.assertEqual(action["review_queue"]["needed_for_new_batch"], 3)
@@ -320,7 +320,7 @@ class TestReviews(RegistryTestCase):
                 "bn",
             )
         result = contacts.execute(args)
-        action = contacts.next_action(args, result)
+        action = cli.next_action(args, result)
         selected = json.loads(action["stdin"])
         self.assertEqual(len(selected), 10)
         self.assertTrue(set(selected).isdisjoint(record["linkedin_url"] for record in records[:10]))

@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-from career_agent import company_context, contacts
+from career_agent import cli, company_context, contacts
 from tests.fixtures.html import PROFILE_URL as URL
 from tests.helpers import CompanyReviewFixture, RegistryTestCase
 
@@ -87,8 +87,8 @@ class TestCompanyReview(RegistryTestCase):
             "--summary",
         )
         result = contacts.execute(args)
-        data = contacts.output_data(args, result)
-        action = contacts.next_action(args, result)
+        data = cli.output_data(args, result)
+        action = cli.next_action(args, result)
         self.assertEqual(action["type"], "subagent")
         self.assertIn("--review-file", action["apply_argv"])
         template = json.loads((folder / "review.json").read_text())
