@@ -182,6 +182,85 @@ def current_positions(experience):
     return positions
 
 
+def profile_link(value, canonical, contact_info=False):
+    """Accept only actual LinkedIn links, never derive a URL from a person's name."""
+    if not isinstance(value, str):
+        return None
+    if value.startswith("/") and not value.startswith("//"):
+        value = "https://www.linkedin.com" + value
+    try:
+        link = urlsplit(value)
+    except ValueError:
+        return None
+    if link.scheme not in ("http", "https") or link.netloc.lower() not in (
+        "www.linkedin.com",
+        "linkedin.com",
+    ):
+        return None
+    pattern = r"(/in/[^/\s]+)/overlay/contact-info/?" if contact_info else r"(/in/[^/\s]+)/?"
+    match = re.fullmatch(pattern, link.path)
+    if not match:
+        return None
+    try:
+        return canonical("https://www.linkedin.com" + match.group(1) + "/")
+    except ValueError:
+        return None
+
+
+def owner_link_identity(root, main, top, heading, canonical):
+    """Corroborate a named owner link with scoped contact-info and DOM identity."""
+    contact_urls = {
+        url
+        for node in top.walk()
+        if node.tag == "a"
+        if (url := profile_link(node.attrs.get("href", ""), canonical, contact_info=True))
+    }
+    if len(contact_urls) > 1:
+        raise HTMLIdentityError("Conflicting Contact info URLs in the profile top card")
+    if not contact_urls:
+        return None, None
+    url = next(iter(contact_urls))
+    slug = urlsplit(url).path.strip("/").split("/")[1]
+    name = " ".join((clean(heading) or "").split()).casefold()
+    owner_urls = {
+        value
+        for node in root.walk()
+        if node.tag == "a"
+        if " ".join((node.attrs.get("aria-label") or "").split()).casefold() == name
+        if (value := profile_link(node.attrs.get("href", ""), canonical))
+    }
+    # Name-only links in recommendations or navigation are never sufficient.
+    if not owner_urls:
+        return None, None
+    markers = set()
+    for node in top.walk():
+        for attribute in ("id", "componentkey"):
+            match = re.fullmatch(
+                r"ProfileVerificationTriggerRef-(.+)", (node.attrs.get(attribute) or "")
+            )
+            if match:
+                markers.add(match.group(1))
+    for node in main.walk():
+        match = re.fullmatch(
+            r"profileCards(?:Activity|ExperienceOnly|AboutOnly|About|EducationOnly|Education)(.+)",
+            node.attrs.get("id", ""),
+        )
+        if match:
+            markers.add(match.group(1))
+    if not markers:
+        return None, None
+    if owner_urls != {url} or markers != {slug}:
+        raise HTMLIdentityError(
+            "Conflicting owner link, Contact info or profile section identifiers"
+        )
+    return url, {
+        "owner_link": url,
+        "contact_info_link": url + "overlay/contact-info/",
+        "profile_identifier": slug,
+        "name": clean(heading),
+    }
+
+
 def read_saved_html(path, canonical, now, expected_url=None):
     path = Path(path).resolve()
     if path.suffix.lower() not in (".html", ".htm"):
@@ -224,13 +303,6 @@ def read_saved_html(path, canonical, now, expected_url=None):
         )
     expected = canonical(expected_url) if expected_url else None
     detected = next(iter(urls), None)
-    if detected and expected and detected != expected:
-        raise HTMLIdentityError("Saved HTML contains another profile URL")
-    url = detected or expected
-    if not url:
-        raise HTMLIdentityError(
-            "No profile URL found; supply --url from the saved profile explicitly"
-        )
     mains = [
         node
         for node in parser.root.walk()
@@ -269,6 +341,20 @@ def read_saved_html(path, canonical, now, expected_url=None):
         raise ValueError("Saved HTML does not contain a profile name")
     if top is None:
         top = nearest(heading, "section") or heading.parent
+    owner_url, identity_evidence = owner_link_identity(parser.root, main, top, heading, canonical)
+    candidates = {value for value in (detected, owner_url, expected) if value}
+    if len(candidates) > 1:
+        raise HTMLIdentityError(
+            "Conflicting profile URL in metadata, owner links or expected --url"
+        )
+    url = next(iter(candidates), None)
+    if not url:
+        raise HTMLIdentityError(
+            "No profile URL found; supply --url from the saved profile explicitly"
+        )
+    url_source = (
+        "html_metadata" if detected else "html_owner_links" if owner_url else "user_supplied"
+    )
     labels = {
         "about": {"about", "обо мне", "о себе", "общие сведения", "sobre"},
         "experience": {"experience", "опыт работы", "опыт", "experiência", "experiencia"},
@@ -326,7 +412,11 @@ def read_saved_html(path, canonical, now, expected_url=None):
         "captured_at is local extraction time, not the time LinkedIn was visited; file mtime is informational.",
         "Current positions are extracted only from explicit linked Experience headers; role, CV, channel and history require separate decisions.",
     ]
-    if not detected:
+    if url_source == "html_owner_links":
+        warnings.append(
+            "Profile URL corroborated from owner link, top-card Contact info and profile identifiers; metadata was absent."
+        )
+    if url_source == "user_supplied":
         warnings.append(
             "Profile URL supplied by the user; no matching URL was embedded in HTML metadata."
         )
@@ -350,6 +440,7 @@ def read_saved_html(path, canonical, now, expected_url=None):
         "html_modified_at": datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
         .isoformat()
         .replace("+00:00", "Z"),
-        "url_source": "html_metadata" if detected else "user_supplied",
+        "url_source": url_source,
+        "url_evidence": identity_evidence if url_source == "html_owner_links" else None,
         "live_verified": False,
     }

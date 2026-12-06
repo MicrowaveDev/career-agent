@@ -2019,6 +2019,7 @@ def observed_profile(snapshot):
                 "html_sha256",
                 "html_modified_at",
                 "url_source",
+                "url_evidence",
                 "live_verified",
                 "current_positions",
             )
