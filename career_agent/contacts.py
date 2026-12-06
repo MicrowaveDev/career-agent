@@ -1310,6 +1310,8 @@ def local_html_profile(path, expected_url=None):
 def collected_company(snapshot, existing, args):
     if args.company is not None or args.company_file:
         return None, "explicit_override"
+    if snapshot.get("company_extraction_gaps"):
+        return None, "grouped_experience_requires_explicit_company"
     positions = snapshot.get("current_positions", [])
     if len(positions) != 1:
         return None, "multiple_current_positions" if positions else "not_extracted"
@@ -2022,6 +2024,7 @@ def observed_profile(snapshot):
                 "url_evidence",
                 "live_verified",
                 "current_positions",
+                "company_extraction_gaps",
             )
             if key in snapshot
         },

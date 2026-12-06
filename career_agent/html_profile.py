@@ -136,7 +136,45 @@ def nearest(node, tag):
     return node
 
 
-def current_positions(experience):
+# LinkedIn puts these labels where a company name would appear in a flat role.
+# Grouped Experience roles must not promote employment type to employer identity.
+EMPLOYMENT_TYPES = {
+    "full time",
+    "part time",
+    "self employed",
+    "freelance",
+    "contract",
+    "internship",
+    "apprenticeship",
+    "seasonal",
+    "temporary",
+    "полный рабочий день",
+    "неполный рабочий день",
+    "частичная занятость",
+    "самозанятость",
+    "контракт",
+    "стажировка",
+    "практика",
+    "фриланс",
+    "внештатная работа",
+    "tempo integral",
+    "tempo parcial",
+    "meio período",
+    "autônomo",
+    "autónomo",
+    "contrato",
+    "estágio",
+    "temporário",
+    "aprendiz",
+}
+
+
+def is_employment_type(value):
+    value = re.sub(r"[\s\-‐‑‒–—]+", " ", value).strip().casefold()
+    return value in EMPLOYMENT_TYPES
+
+
+def current_positions(experience, company_gaps=None):
     """Only parse linked title/company/date headers, never activity or free prose."""
     positions, seen = [], set()
     if experience is None:
@@ -162,7 +200,18 @@ def current_positions(experience):
             continue
         if not re.search(r"[–—-]", lines[2]):
             continue
-        title, company = lines[0], lines[1].split(" · ")[0]
+        title, company = lines[0], lines[1].split(" · ")[0].strip()
+        if is_employment_type(company):
+            if company_gaps is not None:
+                gap = {
+                    "job_title": title,
+                    "employment_type": company,
+                    "period_text": lines[2],
+                    "reason": "company_name_missing_in_current_header",
+                }
+                if gap not in company_gaps:
+                    company_gaps.append(gap)
+            continue  # The company is in a separate group header; leave selection to the reviewer.
         if not title or not company or max(len(title), len(company)) > 200:
             continue
         url = "https://www.linkedin.com" + link.path.rstrip("/") + "/"
@@ -386,7 +435,8 @@ def read_saved_html(path, canonical, now, expected_url=None):
                 container = container.parent
         return None
 
-    positions = current_positions(section("experience"))
+    company_gaps = []
+    positions = current_positions(section("experience"), company_gaps)
     evidence = {"top_card": clean(top)}
     completeness, presence = {}, {}
     for key in ("about", "experience", "education"):
@@ -412,6 +462,10 @@ def read_saved_html(path, canonical, now, expected_url=None):
         "captured_at is local extraction time, not the time LinkedIn was visited; file mtime is informational.",
         "Current positions are extracted only from explicit linked Experience headers; role, CV, channel and history require separate decisions.",
     ]
+    if company_gaps:
+        warnings.append(
+            "A current Experience header contains employment type instead of company name; choose company explicitly from the saved evidence."
+        )
     if url_source == "html_owner_links":
         warnings.append(
             "Profile URL corroborated from owner link, top-card Contact info and profile identifiers; metadata was absent."
@@ -430,6 +484,7 @@ def read_saved_html(path, canonical, now, expected_url=None):
         "name": clean(heading),
         "evidence": evidence,
         "current_positions": positions,
+        "company_extraction_gaps": company_gaps,
         "section_presence": presence,
         "completeness": completeness,
         "channel": "unknown",

@@ -102,6 +102,59 @@ class TestCollectHTML(HTMLTestCase):
         self.assertIsNone(contact["sent_at"])
         self.assertEqual(json.loads(self.registry.read_text())[0], contact)
 
+    def test_grouped_experience_never_saves_employment_type_as_company(self):
+        grouped = """<div><a href="https://www.linkedin.com/company/acme/">
+<p>Example Consulting</p><p>6 years</p></a><ul><li>
+<a href="https://www.linkedin.com/company/acme/">
+<p>Principal Engineer</p><p>Полный рабочий день</p>
+<p>Jan 2026 – Present · 1 year</p><p>Example City</p></a>
+</li><li><a href="https://www.linkedin.com/company/acme/">
+<p>Senior Engineer</p><p>Полный рабочий день</p>
+<p>Jan 2020 – Dec 2025 · 6 years</p></a></li></ul></div>"""
+        self.html.write_text(FIXTURE.replace("<p>Engineer at Example - Present</p>", grouped))
+        result = contacts.execute(
+            self.args("collect", str(self.html), "--role", "developer", "--resume", "pr")
+        )
+        self.assertNotIn("company", result["contact"])
+        self.assertEqual(result["contact"]["profile_snapshot"]["current_positions"], [])
+        self.assertEqual(
+            result["collection"]["company"], "grouped_experience_requires_explicit_company"
+        )
+        self.assertIn("company.name", result["collection"]["unknown_fields"])
+        self.assertNotIn("company", json.loads(self.registry.read_text())[0])
+        self.assertIn(
+            "Example Consulting", result["contact"]["profile_snapshot"]["evidence"]["experience"]
+        )
+        # Explicit review/collector choice can still use the observed group company.
+        result = contacts.execute(
+            self.args(
+                "collect",
+                str(self.html),
+                "--role",
+                "developer",
+                "--resume",
+                "pr",
+                "--company",
+                "Example Consulting",
+            )
+        )
+        self.assertEqual(result["contact"]["company"]["name"], "Example Consulting")
+        self.assertFalse(result["created"])
+
+    def test_unresolved_grouped_role_blocks_inference_from_another_current_role(self):
+        grouped = '<a href="https://www.linkedin.com/company/other/"><p>Staff Engineer</p><p>Full-time</p><p>Jan 2026 – Present · 1 year</p></a>'
+        self.linked(grouped)
+        result = contacts.execute(
+            self.args("collect", str(self.html), "--role", "developer", "--resume", "pr")
+        )
+        self.assertNotIn("company", result["contact"])
+        snapshot = result["contact"]["profile_snapshot"]
+        self.assertEqual(len(snapshot["current_positions"]), 1)
+        self.assertEqual(snapshot["company_extraction_gaps"][0]["job_title"], "Staff Engineer")
+        self.assertEqual(
+            result["collection"]["company"], "grouped_experience_requires_explicit_company"
+        )
+
     def test_multiple_current_jobs_are_preserved_without_choosing_company(self):
         self.linked(
             '<a href="https://www.linkedin.com/company/other/"><p>Consultant</p><p>Other</p><p>Jan 2026 – Present</p></a>'
